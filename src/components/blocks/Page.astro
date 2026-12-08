@@ -1,0 +1,16 @@
+---
+import { StoryblokBlock } from "../../storyblok";
+import type { BlockProps, CmsBlock } from "../../types/storyblok";
+
+interface PageBlock {
+  title?: string;
+  body?: CmsBlock[];
+}
+
+const { block, editable } = Astro.props as BlockProps<PageBlock>;
+---
+
+<main {...editable}>
+  {block.title && <h1 class="sr-only">{block.title}</h1>}
+  {block.body?.map((child) => <StoryblokBlock block={child} />)}
+</main>

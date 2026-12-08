@@ -1,0 +1,21 @@
+---
+import { StoryblokBlock, StoryblokRichText } from "../../storyblok";
+import type { BlockProps, CmsBlock, RichTextDocument } from "../../types/storyblok";
+
+interface FooterBlock {
+  copyright?: string;
+  text?: RichTextDocument;
+  links?: CmsBlock[];
+}
+
+const { block, editable } = Astro.props as BlockProps<FooterBlock>;
+---
+
+<footer {...editable} class="border-t border-line py-10">
+  <div class="content-container flex flex-col gap-5 text-sm text-muted md:flex-row md:items-center md:justify-between">
+    <div>{block.text && <div class="rich-text"><StoryblokRichText document={block.text} /></div>}{block.copyright && <p>{block.copyright}</p>}</div>
+    <nav aria-label="Weitere Links" class="flex flex-wrap gap-5">
+      {block.links?.map((item) => <StoryblokBlock block={item} />)}
+    </nav>
+  </div>
+</footer>

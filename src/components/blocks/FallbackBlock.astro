@@ -1,0 +1,10 @@
+---
+import type { BlockProps } from "../../types/storyblok";
+
+const { block, editable } = Astro.props as BlockProps<Record<string, unknown>>;
+const name = typeof block.component === "string" ? block.component : "unknown";
+---
+
+<div {...editable} class="content-container py-4 text-sm text-muted" role="note">
+  Ein noch nicht unterstützter Inhaltsbaustein ({name}) wurde ausgelassen.
+</div>

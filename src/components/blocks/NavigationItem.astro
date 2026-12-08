@@ -1,0 +1,14 @@
+---
+import { getLinkHref } from "../../lib/storyblok";
+import type { BlockProps, StoryblokLink } from "../../types/storyblok";
+
+interface NavigationItemBlock {
+  label?: string;
+  link?: StoryblokLink;
+}
+
+const { block, editable } = Astro.props as BlockProps<NavigationItemBlock>;
+const href = getLinkHref(block.link);
+---
+
+{href && <a {...editable} class="underline-offset-4 hover:underline" href={href} target={block.link?.target}>{block.label}</a>}

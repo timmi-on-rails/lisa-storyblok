@@ -1,0 +1,23 @@
+---
+import { StoryblokBlock } from "../../storyblok";
+import { getLinkHref } from "../../lib/storyblok";
+import type { BlockProps, CmsBlock, StoryblokLink } from "../../types/storyblok";
+
+interface HeaderBlock {
+  brand_name?: string;
+  brand_link?: StoryblokLink;
+  navigation?: CmsBlock[];
+}
+
+const { block, editable } = Astro.props as BlockProps<HeaderBlock>;
+const brandHref = getLinkHref(block.brand_link) ?? "/";
+---
+
+<header {...editable} class="border-b border-line bg-paper">
+  <div class="content-container flex min-h-20 flex-wrap items-center justify-between gap-5 py-4">
+    <a class="font-serif text-xl font-medium no-underline" href={brandHref}>{block.brand_name ?? "Lisa Scheler"}</a>
+    <nav aria-label="Hauptnavigation" class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      {block.navigation?.map((item) => <StoryblokBlock block={item} />)}
+    </nav>
+  </div>
+</header>

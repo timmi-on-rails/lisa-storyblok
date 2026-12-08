@@ -1,0 +1,33 @@
+---
+import { getAlignmentClass, getSectionClasses } from "../../lib/block-styles";
+import { getImageUrl } from "../../lib/storyblok";
+import type { BlockProps, StoryblokImage } from "../../types/storyblok";
+
+interface HeroBlock {
+  headline?: string;
+  intro?: string;
+  image?: StoryblokImage;
+  layout?: "left" | "right" | "center";
+  background?: "light" | "dark" | "accent";
+  spacing?: "compact" | "spacious";
+}
+
+const { block, editable } = Astro.props as BlockProps<HeroBlock>;
+const imageUrl = getImageUrl(block.image?.filename, 1600);
+const centered = block.layout === "center";
+---
+
+<section {...editable} class={getSectionClasses(block)} aria-labelledby={block.headline ? "hero-title" : undefined}>
+  <div class:list={["content-container grid items-center gap-10 md:grid-cols-2", { "md:grid-cols-1": centered }]}>
+    {imageUrl && block.layout === "right" && (
+      <img class="max-h-[34rem] w-full rounded-card object-cover" src={imageUrl} alt={block.image?.alt ?? ""} loading="eager" fetchpriority="high" />
+    )}
+    <div class:list={["max-w-2xl", getAlignmentClass(block.layout === "center" ? "center" : "left"), { "mx-auto": centered }]}>
+      <h2 id="hero-title" class="font-serif text-4xl leading-tight md:text-6xl">{block.headline}</h2>
+      {block.intro && <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{block.intro}</p>}
+    </div>
+    {imageUrl && block.layout !== "right" && (
+      <img class="max-h-[34rem] w-full rounded-card object-cover" src={imageUrl} alt={block.image?.alt ?? ""} loading="eager" fetchpriority="high" />
+    )}
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import { StoryblokRichText } from "../../storyblok";
+import { getSectionClasses } from "../../lib/block-styles";
+import { getImageUrl } from "../../lib/storyblok";
+import type { BlockProps, RichTextDocument, StoryblokImage } from "../../types/storyblok";
+
+interface TextWithImageBlock {
+  heading?: string;
+  text?: RichTextDocument;
+  image?: StoryblokImage;
+  image_position?: "left" | "right";
+  background?: "light" | "dark" | "accent";
+  spacing?: "compact" | "spacious";
+}
+
+const { block, editable } = Astro.props as BlockProps<TextWithImageBlock>;
+const imageUrl = getImageUrl(block.image?.filename);
+---
+
+<section {...editable} class={getSectionClasses(block)}>
+  <div class:list={["content-container grid items-center gap-10 md:grid-cols-2", { "md:[&>img]:order-2": block.image_position === "right" }]}>
+    {imageUrl && <img class="max-h-[38rem] w-full rounded-card object-cover" src={imageUrl} alt={block.image?.alt ?? ""} loading="lazy" decoding="async" />}
+    <div>
+      {block.heading && <h2 class="mb-6 font-serif text-3xl md:text-4xl">{block.heading}</h2>}
+      {block.text && <div class="rich-text leading-relaxed"><StoryblokRichText document={block.text} /></div>}
+    </div>
+  </div>
+</section>

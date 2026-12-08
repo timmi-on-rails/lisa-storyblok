@@ -1,0 +1,29 @@
+---
+import { getImageUrl, getSafeHttpUrl } from "../../lib/storyblok";
+import { getSectionClasses } from "../../lib/block-styles";
+import type { BlockProps, StoryblokImage } from "../../types/storyblok";
+
+interface PodcastBlock {
+  heading?: string;
+  description?: string;
+  audio_url?: string;
+  cover?: StoryblokImage;
+  background?: "light" | "dark" | "accent";
+  spacing?: "compact" | "spacious";
+}
+
+const { block, editable } = Astro.props as BlockProps<PodcastBlock>;
+const coverUrl = getImageUrl(block.cover?.filename, 700);
+const audioUrl = getSafeHttpUrl(block.audio_url);
+---
+
+<section {...editable} class={getSectionClasses(block)}>
+  <div class="content-container grid items-center gap-8 md:grid-cols-[minmax(12rem,1fr)_2fr]">
+    {coverUrl && <img class="aspect-square w-full rounded-card object-cover" src={coverUrl} alt={block.cover?.alt ?? ""} loading="lazy" decoding="async" />}
+    <div>
+      {block.heading && <h2 class="font-serif text-3xl md:text-4xl">{block.heading}</h2>}
+      {block.description && <p class="mt-4 leading-relaxed">{block.description}</p>}
+      {audioUrl && <audio class="mt-6 w-full" controls preload="none" src={audioUrl}>Dein Browser unterstützt keine Audio-Wiedergabe.</audio>}
+    </div>
+  </div>
+</section>

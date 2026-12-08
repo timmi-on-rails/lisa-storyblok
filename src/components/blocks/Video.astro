@@ -1,0 +1,29 @@
+---
+import { getSectionClasses } from "../../lib/block-styles";
+import { getSafeHttpUrl } from "../../lib/storyblok";
+import type { BlockProps } from "../../types/storyblok";
+
+interface VideoBlock {
+  heading?: string;
+  video_url?: string;
+  caption?: string;
+  background?: "light" | "dark" | "accent";
+  spacing?: "compact" | "spacious";
+}
+
+const { block, editable } = Astro.props as BlockProps<VideoBlock>;
+const videoUrl = getSafeHttpUrl(block.video_url);
+---
+
+<section {...editable} class={getSectionClasses(block)}>
+  <div class="content-container">
+    {block.heading && <h2 class="mb-6 font-serif text-3xl md:text-4xl">{block.heading}</h2>}
+    {videoUrl && (
+      <video class="aspect-video w-full rounded-card bg-ink" controls preload="metadata">
+        <source src={videoUrl} />
+        Dein Browser unterstützt keine Video-Wiedergabe.
+      </video>
+    )}
+    {block.caption && <p class="mt-3 text-sm text-muted">{block.caption}</p>}
+  </div>
+</section>

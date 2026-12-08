@@ -1,0 +1,31 @@
+---
+import { getSectionClasses } from "../../lib/block-styles";
+import { getLinkHref } from "../../lib/storyblok";
+import type { BlockProps, StoryblokLink } from "../../types/storyblok";
+
+interface CtaBlock {
+  heading?: string;
+  text?: string;
+  button_label?: string;
+  link?: StoryblokLink;
+  alignment?: "left" | "center" | "right";
+  background?: "light" | "dark" | "accent";
+  spacing?: "compact" | "spacious";
+}
+
+const { block, editable } = Astro.props as BlockProps<CtaBlock>;
+const href = getLinkHref(block.link);
+const alignment = block.alignment === "left" ? "text-left" : block.alignment === "right" ? "text-right" : "text-center";
+---
+
+<section {...editable} class={getSectionClasses(block)}>
+  <div class:list={["content-container max-w-3xl", alignment]}>
+    {block.heading && <h2 class="font-serif text-3xl md:text-4xl">{block.heading}</h2>}
+    {block.text && <p class="mt-4 text-lg leading-relaxed">{block.text}</p>}
+    {href && block.button_label && (
+      <a class="mt-7 inline-flex rounded-full bg-accent px-6 py-3 font-medium text-white transition-opacity hover:opacity-85" href={href} target={block.link?.target}>
+        {block.button_label}
+      </a>
+    )}
+  </div>
+</section>

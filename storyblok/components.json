@@ -1,0 +1,308 @@
+{
+  "format_version": 1,
+  "components": [
+    {
+      "name": "page",
+      "display_name": "Seite",
+      "is_root": true,
+      "is_nestable": false,
+      "schema": {
+        "title": { "type": "text", "pos": 0, "required": true },
+        "seo_title": { "type": "text", "pos": 1 },
+        "seo_description": { "type": "textarea", "pos": 2 },
+        "og_image": { "type": "asset", "filetypes": ["images"], "pos": 3 },
+        "body": {
+          "type": "bloks",
+          "pos": 4,
+          "restrict_components": true,
+          "component_whitelist": [
+            "hero",
+            "text_section",
+            "text_with_image",
+            "image_gallery",
+            "offer_cards",
+            "testimonials",
+            "call_to_action",
+            "faq",
+            "newsletter",
+            "podcast",
+            "video",
+            "divider"
+          ]
+        }
+      }
+    },
+    {
+      "name": "site_settings",
+      "display_name": "Globale Website-Inhalte",
+      "is_root": true,
+      "is_nestable": false,
+      "schema": {
+        "header": {
+          "type": "bloks",
+          "pos": 0,
+          "restrict_components": true,
+          "component_whitelist": ["header"]
+        },
+        "footer": {
+          "type": "bloks",
+          "pos": 1,
+          "restrict_components": true,
+          "component_whitelist": ["footer"]
+        },
+        "contact_information": {
+          "type": "bloks",
+          "pos": 2,
+          "restrict_components": true,
+          "component_whitelist": ["contact_info"]
+        },
+        "social_links": {
+          "type": "bloks",
+          "pos": 3,
+          "restrict_components": true,
+          "component_whitelist": ["social_link"]
+        }
+      }
+    },
+    {
+      "name": "header",
+      "display_name": "Header",
+      "is_nestable": true,
+      "schema": {
+        "brand_name": { "type": "text", "pos": 0 },
+        "brand_link": { "type": "multilink", "pos": 1 },
+        "navigation": {
+          "type": "bloks",
+          "pos": 2,
+          "restrict_components": true,
+          "component_whitelist": ["navigation_item"]
+        }
+      }
+    },
+    {
+      "name": "footer",
+      "display_name": "Footer",
+      "is_nestable": true,
+      "schema": {
+        "copyright": { "type": "text", "pos": 0 },
+        "text": { "type": "richtext", "pos": 1 },
+        "links": {
+          "type": "bloks",
+          "pos": 2,
+          "restrict_components": true,
+          "component_whitelist": ["navigation_item", "social_link"]
+        }
+      }
+    },
+    {
+      "name": "navigation_item",
+      "display_name": "Navigationslink",
+      "is_nestable": true,
+      "schema": {
+        "label": { "type": "text", "pos": 0 },
+        "link": { "type": "multilink", "pos": 1 }
+      }
+    },
+    {
+      "name": "contact_info",
+      "display_name": "Kontaktinformationen",
+      "is_nestable": true,
+      "schema": {
+        "heading": { "type": "text", "pos": 0 },
+        "email": { "type": "text", "pos": 1 },
+        "phone": { "type": "text", "pos": 2 },
+        "address": { "type": "textarea", "pos": 3 }
+      }
+    },
+    {
+      "name": "social_link",
+      "display_name": "Social-Media-Link",
+      "is_nestable": true,
+      "schema": {
+        "label": { "type": "text", "pos": 0 },
+        "link": { "type": "multilink", "pos": 1 }
+      }
+    },
+    {
+      "name": "hero",
+      "display_name": "Hero",
+      "is_nestable": true,
+      "schema": {
+        "headline": { "type": "text", "pos": 0 },
+        "intro": { "type": "textarea", "pos": 1 },
+        "image": { "type": "asset", "filetypes": ["images"], "pos": 2 },
+        "layout": {
+          "type": "option",
+          "pos": 3,
+          "default_value": "left",
+          "options": [
+            { "name": "Bild rechts", "value": "left" },
+            { "name": "Bild links", "value": "right" },
+            { "name": "Zentriert", "value": "center" }
+          ]
+        },
+        "background": { "type": "option", "pos": 4, "default_value": "light", "options": [{ "name": "Hell", "value": "light" }, { "name": "Dunkel", "value": "dark" }, { "name": "Akzent", "value": "accent" }] },
+        "spacing": { "type": "option", "pos": 5, "default_value": "spacious", "options": [{ "name": "Kompakt", "value": "compact" }, { "name": "Großzügig", "value": "spacious" }] }
+      }
+    },
+    {
+      "name": "text_section",
+      "display_name": "Textbereich",
+      "is_nestable": true,
+      "schema": {
+        "heading": { "type": "text", "pos": 0 },
+        "text": { "type": "richtext", "pos": 1 },
+        "alignment": { "type": "option", "pos": 2, "default_value": "left", "options": [{ "name": "Links", "value": "left" }, { "name": "Zentriert", "value": "center" }, { "name": "Rechts", "value": "right" }] },
+        "background": { "type": "option", "pos": 3, "default_value": "light", "options": [{ "name": "Hell", "value": "light" }, { "name": "Dunkel", "value": "dark" }, { "name": "Akzent", "value": "accent" }] },
+        "spacing": { "type": "option", "pos": 4, "default_value": "spacious", "options": [{ "name": "Kompakt", "value": "compact" }, { "name": "Großzügig", "value": "spacious" }] }
+      }
+    },
+    {
+      "name": "text_with_image",
+      "display_name": "Text mit Bild",
+      "is_nestable": true,
+      "schema": {
+        "heading": { "type": "text", "pos": 0 },
+        "text": { "type": "richtext", "pos": 1 },
+        "image": { "type": "asset", "filetypes": ["images"], "pos": 2 },
+        "image_position": { "type": "option", "pos": 3, "default_value": "left", "options": [{ "name": "Links", "value": "left" }, { "name": "Rechts", "value": "right" }] },
+        "background": { "type": "option", "pos": 4, "default_value": "light", "options": [{ "name": "Hell", "value": "light" }, { "name": "Dunkel", "value": "dark" }, { "name": "Akzent", "value": "accent" }] },
+        "spacing": { "type": "option", "pos": 5, "default_value": "spacious", "options": [{ "name": "Kompakt", "value": "compact" }, { "name": "Großzügig", "value": "spacious" }] }
+      }
+    },
+    {
+      "name": "image_gallery",
+      "display_name": "Bildgalerie",
+      "is_nestable": true,
+      "schema": {
+        "heading": { "type": "text", "pos": 0 },
+        "images": { "type": "multiasset", "filetypes": ["images"], "pos": 1 },
+        "background": { "type": "option", "pos": 2, "default_value": "light", "options": [{ "name": "Hell", "value": "light" }, { "name": "Dunkel", "value": "dark" }, { "name": "Akzent", "value": "accent" }] },
+        "spacing": { "type": "option", "pos": 3, "default_value": "spacious", "options": [{ "name": "Kompakt", "value": "compact" }, { "name": "Großzügig", "value": "spacious" }] }
+      }
+    },
+    {
+      "name": "offer_cards",
+      "display_name": "Angebotskarten",
+      "is_nestable": true,
+      "schema": {
+        "heading": { "type": "text", "pos": 0 },
+        "offers": { "type": "bloks", "pos": 1, "restrict_components": true, "component_whitelist": ["offer_card"] },
+        "background": { "type": "option", "pos": 2, "default_value": "light", "options": [{ "name": "Hell", "value": "light" }, { "name": "Dunkel", "value": "dark" }, { "name": "Akzent", "value": "accent" }] },
+        "spacing": { "type": "option", "pos": 3, "default_value": "spacious", "options": [{ "name": "Kompakt", "value": "compact" }, { "name": "Großzügig", "value": "spacious" }] }
+      }
+    },
+    {
+      "name": "offer_card",
+      "display_name": "Angebot",
+      "is_nestable": true,
+      "schema": {
+        "title": { "type": "text", "pos": 0 },
+        "description": { "type": "textarea", "pos": 1 },
+        "link": { "type": "multilink", "pos": 2 }
+      }
+    },
+    {
+      "name": "testimonials",
+      "display_name": "Testimonials",
+      "is_nestable": true,
+      "schema": {
+        "heading": { "type": "text", "pos": 0 },
+        "testimonials": { "type": "bloks", "pos": 1, "restrict_components": true, "component_whitelist": ["testimonial_item"] },
+        "background": { "type": "option", "pos": 2, "default_value": "light", "options": [{ "name": "Hell", "value": "light" }, { "name": "Dunkel", "value": "dark" }, { "name": "Akzent", "value": "accent" }] },
+        "spacing": { "type": "option", "pos": 3, "default_value": "spacious", "options": [{ "name": "Kompakt", "value": "compact" }, { "name": "Großzügig", "value": "spacious" }] }
+      }
+    },
+    {
+      "name": "testimonial_item",
+      "display_name": "Zitat",
+      "is_nestable": true,
+      "schema": {
+        "quote": { "type": "textarea", "pos": 0 },
+        "name": { "type": "text", "pos": 1 },
+        "attribution": { "type": "text", "pos": 2 }
+      }
+    },
+    {
+      "name": "call_to_action",
+      "display_name": "Call-to-Action",
+      "is_nestable": true,
+      "schema": {
+        "heading": { "type": "text", "pos": 0 },
+        "text": { "type": "textarea", "pos": 1 },
+        "button_label": { "type": "text", "pos": 2 },
+        "link": { "type": "multilink", "pos": 3 },
+        "alignment": { "type": "option", "pos": 4, "default_value": "center", "options": [{ "name": "Links", "value": "left" }, { "name": "Zentriert", "value": "center" }, { "name": "Rechts", "value": "right" }] },
+        "background": { "type": "option", "pos": 5, "default_value": "accent", "options": [{ "name": "Hell", "value": "light" }, { "name": "Dunkel", "value": "dark" }, { "name": "Akzent", "value": "accent" }] },
+        "spacing": { "type": "option", "pos": 6, "default_value": "spacious", "options": [{ "name": "Kompakt", "value": "compact" }, { "name": "Großzügig", "value": "spacious" }] }
+      }
+    },
+    {
+      "name": "faq",
+      "display_name": "FAQ",
+      "is_nestable": true,
+      "schema": {
+        "heading": { "type": "text", "pos": 0 },
+        "questions": { "type": "bloks", "pos": 1, "restrict_components": true, "component_whitelist": ["faq_item"] },
+        "background": { "type": "option", "pos": 2, "default_value": "light", "options": [{ "name": "Hell", "value": "light" }, { "name": "Dunkel", "value": "dark" }, { "name": "Akzent", "value": "accent" }] },
+        "spacing": { "type": "option", "pos": 3, "default_value": "spacious", "options": [{ "name": "Kompakt", "value": "compact" }, { "name": "Großzügig", "value": "spacious" }] }
+      }
+    },
+    {
+      "name": "faq_item",
+      "display_name": "FAQ-Eintrag",
+      "is_nestable": true,
+      "schema": {
+        "question": { "type": "text", "pos": 0 },
+        "answer": { "type": "textarea", "pos": 1 }
+      }
+    },
+    {
+      "name": "newsletter",
+      "display_name": "Newsletter",
+      "is_nestable": true,
+      "schema": {
+        "heading": { "type": "text", "pos": 0 },
+        "description": { "type": "textarea", "pos": 1 },
+        "button_label": { "type": "text", "pos": 2 },
+        "signup_link": { "type": "multilink", "pos": 3 },
+        "background": { "type": "option", "pos": 4, "default_value": "accent", "options": [{ "name": "Hell", "value": "light" }, { "name": "Dunkel", "value": "dark" }, { "name": "Akzent", "value": "accent" }] },
+        "spacing": { "type": "option", "pos": 5, "default_value": "spacious", "options": [{ "name": "Kompakt", "value": "compact" }, { "name": "Großzügig", "value": "spacious" }] }
+      }
+    },
+    {
+      "name": "podcast",
+      "display_name": "Podcast",
+      "is_nestable": true,
+      "schema": {
+        "heading": { "type": "text", "pos": 0 },
+        "description": { "type": "textarea", "pos": 1 },
+        "audio_url": { "type": "text", "pos": 2 },
+        "cover": { "type": "asset", "filetypes": ["images"], "pos": 3 },
+        "background": { "type": "option", "pos": 4, "default_value": "light", "options": [{ "name": "Hell", "value": "light" }, { "name": "Dunkel", "value": "dark" }, { "name": "Akzent", "value": "accent" }] },
+        "spacing": { "type": "option", "pos": 5, "default_value": "spacious", "options": [{ "name": "Kompakt", "value": "compact" }, { "name": "Großzügig", "value": "spacious" }] }
+      }
+    },
+    {
+      "name": "video",
+      "display_name": "Video",
+      "is_nestable": true,
+      "schema": {
+        "heading": { "type": "text", "pos": 0 },
+        "video_url": { "type": "text", "pos": 1 },
+        "caption": { "type": "textarea", "pos": 2 },
+        "background": { "type": "option", "pos": 3, "default_value": "light", "options": [{ "name": "Hell", "value": "light" }, { "name": "Dunkel", "value": "dark" }, { "name": "Akzent", "value": "accent" }] },
+        "spacing": { "type": "option", "pos": 4, "default_value": "spacious", "options": [{ "name": "Kompakt", "value": "compact" }, { "name": "Großzügig", "value": "spacious" }] }
+      }
+    },
+    {
+      "name": "divider",
+      "display_name": "Trennbereich",
+      "is_nestable": true,
+      "schema": {
+        "background": { "type": "option", "pos": 0, "default_value": "light", "options": [{ "name": "Hell", "value": "light" }, { "name": "Dunkel", "value": "dark" }, { "name": "Akzent", "value": "accent" }] },
+        "spacing": { "type": "option", "pos": 1, "default_value": "compact", "options": [{ "name": "Kompakt", "value": "compact" }, { "name": "Großzügig", "value": "spacious" }] }
+      }
+    }
+  ]
+}

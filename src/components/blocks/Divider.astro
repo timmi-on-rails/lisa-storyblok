@@ -1,0 +1,15 @@
+---
+import { getSectionClasses } from "../../lib/block-styles";
+import type { BlockProps } from "../../types/storyblok";
+
+interface DividerBlock {
+  spacing?: "compact" | "spacious";
+  background?: "light" | "dark" | "accent";
+}
+
+const { block, editable } = Astro.props as BlockProps<DividerBlock>;
+---
+
+<div {...editable} class={getSectionClasses(block)} aria-hidden="true">
+  <div class="content-container"><hr class="border-0 border-t border-current opacity-20" /></div>
+</div>

@@ -1,0 +1,19 @@
+---
+import type { BlockProps } from "../../types/storyblok";
+
+interface TestimonialItemBlock {
+  quote?: string;
+  name?: string;
+  attribution?: string;
+}
+
+const { block, editable } = Astro.props as BlockProps<TestimonialItemBlock>;
+---
+
+<figure {...editable} class="rounded-card border border-line bg-paper p-7 shadow-card">
+  {block.quote && <blockquote class="font-serif text-xl leading-relaxed">„{block.quote}“</blockquote>}
+  <figcaption class="mt-5 text-sm text-muted">
+    <span class="font-medium text-ink">{block.name}</span>
+    {block.attribution && <span> · {block.attribution}</span>}
+  </figcaption>
+</figure>

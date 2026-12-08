@@ -1,0 +1,23 @@
+---
+import { StoryblokBlock } from "../../storyblok";
+import { getSectionClasses } from "../../lib/block-styles";
+import type { BlockProps, CmsBlock } from "../../types/storyblok";
+
+interface TestimonialsBlock {
+  heading?: string;
+  testimonials?: CmsBlock[];
+  background?: "light" | "dark" | "accent";
+  spacing?: "compact" | "spacious";
+}
+
+const { block, editable } = Astro.props as BlockProps<TestimonialsBlock>;
+---
+
+<section {...editable} class={getSectionClasses(block)}>
+  <div class="content-container">
+    {block.heading && <h2 class="mb-8 font-serif text-3xl md:text-4xl">{block.heading}</h2>}
+    <div class="grid gap-5 md:grid-cols-2">
+      {block.testimonials?.map((testimonial) => <StoryblokBlock block={testimonial} />)}
+    </div>
+  </div>
+</section>

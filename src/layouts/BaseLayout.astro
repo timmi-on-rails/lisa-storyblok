@@ -1,0 +1,73 @@
+---
+import { StoryblokBlock } from "../storyblok";
+import "../styles/global.css";
+import type { CmsBlock } from "../types/storyblok";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalUrl: string;
+  openGraphImage?: string;
+  settings?: {
+    header?: CmsBlock[];
+    footer?: CmsBlock[];
+    contact_information?: CmsBlock[];
+    social_links?: CmsBlock[];
+  };
+  draft?: boolean;
+}
+
+const {
+  title = "Lisa Scheler",
+  description = "Willkommen auf der Website von Lisa Scheler.",
+  canonicalUrl,
+  openGraphImage,
+  settings,
+  draft = false,
+} = Astro.props;
+const pageTitle = title === "Lisa Scheler" ? title : `${title} | Lisa Scheler`;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbfaf7" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {openGraphImage && <meta property="og:image" content={openGraphImage} />}
+    <meta name="twitter:card" content={openGraphImage ? "summary_large_image" : "summary"} />
+    {draft && <meta name="robots" content="noindex,nofollow" />}
+  </head>
+  <body>
+    {settings?.header?.length
+      ? settings.header.map((block) => <StoryblokBlock block={block} />)
+      : (
+        <header class="border-b border-line bg-paper">
+          <div class="content-container flex min-h-20 items-center justify-between gap-4 py-4">
+            <a class="font-serif text-xl font-medium no-underline" href="/">Lisa Scheler</a>
+            <nav aria-label="Hauptnavigation" class="flex gap-5 text-sm">
+              <a class="underline-offset-4 hover:underline" href="/">Start</a>
+            </nav>
+          </div>
+        </header>
+      )}
+    <slot />
+    {settings?.footer?.length
+      ? settings.footer.map((block) => <StoryblokBlock block={block} />)
+      : <footer class="border-t border-line py-8"><div class="content-container text-sm text-muted">© {new Date().getFullYear()} Lisa Scheler</div></footer>}
+    {(settings?.contact_information?.length || settings?.social_links?.length) && (
+      <div class="content-container flex flex-wrap gap-6 py-6 text-sm text-muted">
+        {settings.contact_information?.map((block) => <StoryblokBlock block={block} />)}
+        {settings.social_links?.map((block) => <StoryblokBlock block={block} />)}
+      </div>
+    )}
+  </body>
+</html>

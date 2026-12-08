@@ -1,0 +1,29 @@
+---
+import { getSectionClasses } from "../../lib/block-styles";
+import { getLinkHref } from "../../lib/storyblok";
+import type { BlockProps, StoryblokLink } from "../../types/storyblok";
+
+interface NewsletterBlock {
+  heading?: string;
+  description?: string;
+  button_label?: string;
+  signup_link?: StoryblokLink;
+  background?: "light" | "dark" | "accent";
+  spacing?: "compact" | "spacious";
+}
+
+const { block, editable } = Astro.props as BlockProps<NewsletterBlock>;
+const signupHref = getLinkHref(block.signup_link);
+---
+
+<section {...editable} class={getSectionClasses(block)}>
+  <div class="content-container max-w-3xl text-center">
+    {block.heading && <h2 class="font-serif text-3xl md:text-4xl">{block.heading}</h2>}
+    {block.description && <p class="mt-4 leading-relaxed">{block.description}</p>}
+    {signupHref && (
+      <a class="mt-6 inline-flex rounded-full bg-accent px-6 py-3 font-medium text-white" href={signupHref} target={block.signup_link?.target}>
+        {block.button_label ?? "Zum Newsletter"}
+      </a>
+    )}
+  </div>
+</section>

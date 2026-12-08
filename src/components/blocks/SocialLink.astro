@@ -1,0 +1,14 @@
+---
+import { getLinkHref } from "../../lib/storyblok";
+import type { BlockProps, StoryblokLink } from "../../types/storyblok";
+
+interface SocialLinkBlock {
+  label?: string;
+  link?: StoryblokLink;
+}
+
+const { block, editable } = Astro.props as BlockProps<SocialLinkBlock>;
+const href = getLinkHref(block.link);
+---
+
+{href && <a {...editable} href={href} target={block.link?.target} rel={block.link?.target === "_blank" ? "noopener noreferrer" : undefined}>{block.label}</a>}

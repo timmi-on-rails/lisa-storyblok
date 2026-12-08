@@ -1,0 +1,102 @@
+---
+import { env as runtimeEnv } from "node:process";
+import { getPayload, StoryblokPreview } from "@storyblok/astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { createStoryblokClient, getCanonicalSiteUrl, getStoryblokEnvironment, getStoryblokVersion } from "../lib/storyblok";
+import { StoryblokBlock } from "../storyblok";
+import type { PageContent, SiteSettingsContent } from "../types/storyblok";
+
+export const prerender = false;
+
+const environment = getStoryblokEnvironment(runtimeEnv);
+const apiClient = createStoryblokClient(environment);
+const version = getStoryblokVersion(environment);
+const requestedSlug = Astro.params.slug ?? "home";
+const canonicalSiteUrl = getCanonicalSiteUrl(environment);
+const canonicalUrl = `${canonicalSiteUrl}/${requestedSlug === "home" ? "" : `${requestedSlug.replace(/^\/+|\/+$/g, "")}/`}`;
+const previewPayload = version === "draft" ? await getPayload({ locals: Astro.locals }) : {};
+
+if (requestedSlug === "settings" && version !== "draft") {
+  return new Response("Not Found", { status: 404 });
+}
+
+if (!apiClient) {
+  if (requestedSlug !== "home") {
+    return new Response("Not Found", { status: 404 });
+  }
+}
+
+let pageBlock: PageContent | undefined;
+let settings: SiteSettingsContent | undefined;
+
+if (apiClient) {
+  const [pageResponse, settingsResponse] = await Promise.all([
+    apiClient.stories.get(requestedSlug, { query: { version }, throwOnError: false }),
+    requestedSlug === "settings"
+      ? Promise.resolve(undefined)
+      : apiClient.stories.get("settings", { query: { version }, throwOnError: false }),
+  ]);
+
+  if (pageResponse.error) {
+    if (pageResponse.response.status === 404) {
+      return new Response("Not Found", { status: 404 });
+    }
+    throw pageResponse.error;
+  }
+  if (settingsResponse?.error && settingsResponse.response.status !== 404) {
+    throw settingsResponse.error;
+  }
+
+  const rawPageContent = pageResponse.data?.story.content;
+  if (requestedSlug === "settings" && rawPageContent?.component === "site_settings") {
+    settings = rawPageContent as SiteSettingsContent;
+  } else if (rawPageContent?.component === "page") {
+    pageBlock = rawPageContent as PageContent;
+  } else {
+    return new Response("Not Found", { status: 404 });
+  }
+
+  const rawSettingsContent = settingsResponse?.data?.story.content;
+  if (rawSettingsContent?.component === "site_settings") {
+    settings = rawSettingsContent as SiteSettingsContent;
+  }
+}
+
+const previewContent = previewPayload.story?.content;
+if (requestedSlug === "settings" && previewContent?.component === "site_settings") {
+  settings = previewContent as SiteSettingsContent;
+}
+const content = previewContent?.component === "page" ? previewContent as PageContent : pageBlock;
+const title = content?.seo_title || content?.title || "Lisa Scheler";
+const description = content?.seo_description || "Willkommen auf der Website von Lisa Scheler.";
+const ogImage = content?.og_image?.filename;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  openGraphImage={ogImage}
+  settings={settings}
+  draft={version === "draft"}
+>
+  {requestedSlug === "settings"
+    ? (
+      <main class="content-container py-16">
+        <h1 class="font-serif text-3xl">Globale Website-Inhalte</h1>
+        <p class="mt-4 text-muted">Header und Footer dieser Vorschau werden aus den bearbeitbaren globalen Storyblok-Blöcken gerendert.</p>
+      </main>
+    )
+    : content
+    ? <StoryblokBlock block={content} />
+    : (
+      <main class="content-container py-24">
+        <p class="mb-3 text-sm font-medium uppercase tracking-[0.16em] text-accent">Technisches Grundsystem</p>
+        <h1 class="max-w-3xl font-serif text-4xl leading-tight md:text-6xl">Die Website wird vorbereitet.</h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          Verbinde ein Storyblok-Space und veröffentliche eine Seite mit dem Slug „home“, um hier deine Inhalte anzuzeigen.
+        </p>
+      </main>
+    )}
+  {version === "draft" && apiClient && <StoryblokPreview liveUpdate />}
+</BaseLayout>

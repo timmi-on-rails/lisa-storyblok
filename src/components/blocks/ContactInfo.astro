@@ -1,0 +1,19 @@
+---
+import type { BlockProps } from "../../types/storyblok";
+
+interface ContactInfoBlock {
+  heading?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+}
+
+const { block, editable } = Astro.props as BlockProps<ContactInfoBlock>;
+---
+
+<section {...editable} aria-label={block.heading ?? "Kontakt"}>
+  {block.heading && <h2 class="font-medium">{block.heading}</h2>}
+  {block.email && <p><a href={`mailto:${block.email}`}>{block.email}</a></p>}
+  {block.phone && <p><a href={`tel:${block.phone.replace(/[^\d+]/g, "")}`}>{block.phone}</a></p>}
+  {block.address && <p>{block.address}</p>}
+</section>

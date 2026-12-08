@@ -1,0 +1,23 @@
+---
+import { StoryblokBlock } from "../../storyblok";
+import { getSectionClasses } from "../../lib/block-styles";
+import type { BlockProps, CmsBlock } from "../../types/storyblok";
+
+interface FaqBlock {
+  heading?: string;
+  questions?: CmsBlock[];
+  background?: "light" | "dark" | "accent";
+  spacing?: "compact" | "spacious";
+}
+
+const { block, editable } = Astro.props as BlockProps<FaqBlock>;
+---
+
+<section {...editable} class={getSectionClasses(block)}>
+  <div class="content-container max-w-3xl">
+    {block.heading && <h2 class="mb-6 font-serif text-3xl md:text-4xl">{block.heading}</h2>}
+    <div class="divide-y divide-line border-y border-line">
+      {block.questions?.map((item) => <StoryblokBlock block={item} />)}
+    </div>
+  </div>
+</section>
