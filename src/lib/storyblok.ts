@@ -57,7 +57,7 @@ export function getStoryblokVersion(environment: StoryblokEnvironment) {
 }
 
 export function getCanonicalSiteUrl(environment: StoryblokEnvironment) {
-  const siteUrl = environment.SITE_URL ?? "https://lisa-scheler.de";
+  const siteUrl = environment.SITE_URL ?? "https://lisa-scheler-web.netlify.app";
   const parsedUrl = new URL(siteUrl);
   if (parsedUrl.protocol !== "https:" && parsedUrl.hostname !== "localhost") {
     throw new Error("SITE_URL must use HTTPS.");
