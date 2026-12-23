@@ -1,0 +1,68 @@
+---
+import type { Tag } from "@markdoc/markdoc";
+import { getSafeHttpUrl } from "../lib/content-utils";
+
+interface Props {
+  node: unknown;
+}
+
+const { node } = Astro.props;
+const allowedTags = new Set([
+  "article",
+  "blockquote",
+  "br",
+  "code",
+  "em",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "hr",
+  "li",
+  "ol",
+  "p",
+  "s",
+  "strong",
+  "ul",
+]);
+const isText = typeof node === "string";
+const isTag =
+  Boolean(node) &&
+  node !== null &&
+  typeof node === "object" &&
+  "name" in node &&
+  "children" in node;
+const tag = isTag ? (node as Tag) : undefined;
+const name = tag?.name ?? "";
+const TagName = allowedTags.has(name) ? name : "span";
+const children =
+  tag?.children.filter(
+    (child) =>
+      typeof child === "string" ||
+      (Boolean(child) &&
+        child !== null &&
+        typeof child === "object" &&
+        "name" in child &&
+        "children" in child),
+  ) ?? [];
+const safeHref =
+  name === "a" && typeof tag?.attributes.href === "string"
+    ? tag.attributes.href.startsWith("/") && !tag.attributes.href.startsWith("//")
+      ? tag.attributes.href
+      : getSafeHttpUrl(tag.attributes.href)
+    : undefined;
+---
+
+{!node || (!isText && !tag)
+  ? null
+  : isText
+  ? node
+  : name === "a" && safeHref
+    ? <a href={safeHref}>{children.map((child) => <Astro.self node={child} />)}</a>
+    : name === "a"
+      ? <>{children.map((child) => <Astro.self node={child} />)}</>
+      : TagName === "br" || TagName === "hr"
+        ? <TagName />
+        : <TagName>{children.map((child) => <Astro.self node={child} />)}</TagName>}

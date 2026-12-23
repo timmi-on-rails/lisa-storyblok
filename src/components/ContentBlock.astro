@@ -1,0 +1,51 @@
+---
+import CallToAction from "./blocks/CallToAction.astro";
+import Divider from "./blocks/Divider.astro";
+import Faq from "./blocks/Faq.astro";
+import FaqItem from "./blocks/FaqItem.astro";
+import FallbackBlock from "./blocks/FallbackBlock.astro";
+import Hero from "./blocks/Hero.astro";
+import ImageGallery from "./blocks/ImageGallery.astro";
+import Newsletter from "./blocks/Newsletter.astro";
+import OfferCard from "./blocks/OfferCard.astro";
+import OfferCards from "./blocks/OfferCards.astro";
+import Podcast from "./blocks/Podcast.astro";
+import TestimonialItem from "./blocks/TestimonialItem.astro";
+import Testimonials from "./blocks/Testimonials.astro";
+import TextSection from "./blocks/TextSection.astro";
+import TextWithImage from "./blocks/TextWithImage.astro";
+import Video from "./blocks/Video.astro";
+import type { CmsBlock } from "../types/content";
+import { normalizeBlock } from "../lib/content";
+
+interface Props {
+  block: unknown;
+}
+
+const normalized = await normalizeBlock(Astro.props.block);
+const components = {
+  hero: Hero,
+  text_section: TextSection,
+  text_with_image: TextWithImage,
+  image_gallery: ImageGallery,
+  offer_cards: OfferCards,
+  offer_card: OfferCard,
+  testimonials: Testimonials,
+  testimonial_item: TestimonialItem,
+  call_to_action: CallToAction,
+  faq: Faq,
+  faq_item: FaqItem,
+  newsletter: Newsletter,
+  podcast: Podcast,
+  video: Video,
+  divider: Divider,
+};
+const block = normalized as CmsBlock | undefined;
+const Component = block ? components[block.component as keyof typeof components] : undefined;
+---
+
+{block && Component
+  ? <Component block={block} editable={{}} />
+  : block
+    ? <FallbackBlock block={block} editable={{}} />
+    : null}

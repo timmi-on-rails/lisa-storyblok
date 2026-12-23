@@ -1,0 +1,19 @@
+---
+import Markdoc from "@markdoc/markdoc";
+import MarkdocNode from "./MarkdocNode.astro";
+
+interface Props {
+  content: string;
+}
+
+const { content } = Astro.props;
+const document = Markdoc.transform(Markdoc.parse(content));
+const root =
+  document && typeof document === "object" && "name" in document
+    ? (document as import("@markdoc/markdoc").Tag)
+    : undefined;
+---
+
+<div class="rich-text">
+  {root && <MarkdocNode node={root} />}
+</div>

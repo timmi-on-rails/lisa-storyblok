@@ -1,7 +1,7 @@
 ---
-import { StoryblokBlock } from "../../storyblok";
+import ContentBlock from "../ContentBlock.astro";
 import { getSectionClasses } from "../../lib/block-styles";
-import type { BlockProps, CmsBlock } from "../../types/storyblok";
+import type { BlockProps, CmsBlock } from "../../types/content";
 
 interface TestimonialsBlock {
   heading?: string;
@@ -17,7 +17,7 @@ const { block, editable } = Astro.props as BlockProps<TestimonialsBlock>;
   <div class="content-container">
     {block.heading && <h2 class="mb-8 font-serif text-3xl md:text-4xl">{block.heading}</h2>}
     <div class="grid gap-5 md:grid-cols-2">
-      {block.testimonials?.map((testimonial) => <StoryblokBlock block={testimonial} />)}
+      {block.testimonials?.map((testimonial) => <ContentBlock block={testimonial} />)}
     </div>
   </div>
 </section>

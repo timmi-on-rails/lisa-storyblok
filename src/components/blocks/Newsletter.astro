@@ -1,13 +1,13 @@
 ---
 import { getSectionClasses } from "../../lib/block-styles";
-import { getLinkHref } from "../../lib/storyblok";
-import type { BlockProps, StoryblokLink } from "../../types/storyblok";
+import { getLinkHref } from "../../lib/content-utils";
+import type { BlockProps, ContentLink } from "../../types/content";
 
 interface NewsletterBlock {
   heading?: string;
   description?: string;
   button_label?: string;
-  signup_link?: StoryblokLink;
+  signup_link?: ContentLink;
   background?: "light" | "dark" | "accent";
   spacing?: "compact" | "spacious";
 }

@@ -1,13 +1,13 @@
 ---
 import { getSectionClasses } from "../../lib/block-styles";
-import { getLinkHref } from "../../lib/storyblok";
-import type { BlockProps, StoryblokLink } from "../../types/storyblok";
+import { getLinkHref } from "../../lib/content-utils";
+import type { BlockProps, ContentLink } from "../../types/content";
 
 interface CtaBlock {
   heading?: string;
   text?: string;
   button_label?: string;
-  link?: StoryblokLink;
+  link?: ContentLink;
   alignment?: "left" | "center" | "right";
   background?: "light" | "dark" | "accent";
   spacing?: "compact" | "spacious";

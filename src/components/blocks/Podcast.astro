@@ -1,13 +1,13 @@
 ---
-import { getImageUrl, getSafeHttpUrl } from "../../lib/storyblok";
+import { getImageUrl, getSafeHttpUrl } from "../../lib/content-utils";
 import { getSectionClasses } from "../../lib/block-styles";
-import type { BlockProps, StoryblokImage } from "../../types/storyblok";
+import type { BlockProps, ContentImage } from "../../types/content";
 
 interface PodcastBlock {
   heading?: string;
   description?: string;
   audio_url?: string;
-  cover?: StoryblokImage;
+  cover?: ContentImage;
   background?: "light" | "dark" | "accent";
   spacing?: "compact" | "spacious";
 }

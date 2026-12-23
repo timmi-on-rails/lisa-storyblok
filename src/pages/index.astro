@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContentBlock from "../components/ContentBlock.astro";
+import { getCanonicalSiteUrl, getSiteSettings, normalizePage } from "../lib/content";
+import { createReader } from "@keystatic/core/reader";
+import config from "../../keystatic.config";
+
+export const prerender = true;
+
+const reader = createReader(process.cwd(), config);
+const [rawPage, settings] = await Promise.all([
+  reader.collections.pages.read("home"),
+  getSiteSettings(),
+]);
+const page = rawPage ? await normalizePage(rawPage) : undefined;
+const canonicalUrl = `${getCanonicalSiteUrl(import.meta.env.SITE_URL)}/`;
+const title = page?.seoTitle || page?.title || "Lisa Scheler";
+const description =
+  page?.seoDescription || "Willkommen auf der Website von Lisa Scheler.";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  openGraphImage={page?.openGraphImage ?? undefined}
+  settings={settings ?? undefined}
+>
+  {page
+    ? (
+      <main>
+        {page.title && <h1 class="sr-only">{page.title}</h1>}
+        {page.body?.map((block) => <ContentBlock block={block} />)}
+      </main>
+    )
+    : (
+      <main class="content-container py-24">
+        <p class="mb-3 text-sm font-medium uppercase tracking-[0.16em] text-accent">Keystatic</p>
+        <h1 class="max-w-3xl font-serif text-4xl leading-tight md:text-6xl">Die Website wird vorbereitet.</h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          Lege im Keystatic-Editor eine Seite mit dem URL-Pfad „home“ an, um Inhalte hier anzuzeigen.
+        </p>
+      </main>
+    )}
+</BaseLayout>

@@ -1,11 +1,11 @@
 ---
 import { getSectionClasses } from "../../lib/block-styles";
-import { getImageUrl } from "../../lib/storyblok";
-import type { BlockProps, StoryblokImage } from "../../types/storyblok";
+import { getImageUrl } from "../../lib/content-utils";
+import type { BlockProps, ContentImage } from "../../types/content";
 
 interface GalleryBlock {
   heading?: string;
-  images?: StoryblokImage[];
+  images?: ContentImage[];
   background?: "light" | "dark" | "accent";
   spacing?: "compact" | "spacious";
 }

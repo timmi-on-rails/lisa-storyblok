@@ -13,11 +13,14 @@
   },
   "dependencies": {
     "@astrojs/netlify": "^8.2.14",
-    "@storyblok/api-client": "^0.15.0",
-    "@storyblok/astro": "^11.0.1",
-    "@storyblok/richtext": "^5.5.2",
+    "@astrojs/react": "^7.1.11",
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.10",
+    "@markdoc/markdoc": "^0.7.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

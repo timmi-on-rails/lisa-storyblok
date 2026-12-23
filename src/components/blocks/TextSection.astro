@@ -1,7 +1,7 @@
 ---
-import { StoryblokRichText } from "../../storyblok";
+import RichText from "../RichText.astro";
 import { getAlignmentClass, getSectionClasses } from "../../lib/block-styles";
-import type { BlockProps, RichTextDocument } from "../../types/storyblok";
+import type { BlockProps, RichTextDocument } from "../../types/content";
 
 interface TextBlock {
   heading?: string;
@@ -17,6 +17,6 @@ const { block, editable } = Astro.props as BlockProps<TextBlock>;
 <section {...editable} class={getSectionClasses(block)}>
   <div class:list={["content-container max-w-3xl", getAlignmentClass(block.alignment)]}>
     {block.heading && <h2 class="mb-6 font-serif text-3xl md:text-4xl">{block.heading}</h2>}
-    {block.text && <div class="rich-text text-lg leading-relaxed"><StoryblokRichText document={block.text} /></div>}
+    {block.text && <div class="text-lg leading-relaxed"><RichText content={block.text} /></div>}
   </div>
 </section>

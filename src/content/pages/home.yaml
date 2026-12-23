@@ -1,0 +1,10 @@
+title: Home
+body:
+  - discriminant: hero
+    value:
+      headline: Moin
+      intro: Hallo bla
+      image: /images/home/body/0/value/image.jpg
+      layout: left
+      background: light
+      spacing: spacious

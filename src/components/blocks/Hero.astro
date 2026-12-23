@@ -1,12 +1,12 @@
 ---
 import { getAlignmentClass, getSectionClasses } from "../../lib/block-styles";
-import { getImageUrl } from "../../lib/storyblok";
-import type { BlockProps, StoryblokImage } from "../../types/storyblok";
+import { getImageUrl } from "../../lib/content-utils";
+import type { BlockProps, ContentImage } from "../../types/content";
 
 interface HeroBlock {
   headline?: string;
   intro?: string;
-  image?: StoryblokImage;
+  image?: ContentImage;
   layout?: "left" | "right" | "center";
   background?: "light" | "dark" | "accent";
   spacing?: "compact" | "spacious";
